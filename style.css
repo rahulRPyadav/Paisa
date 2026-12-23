@@ -654,3 +654,12 @@ button {
         gap: 0;
     }
 }
+
+
+
+.tracking-since {
+    font-size: 11px;
+    color: #8587A3;
+    margin-top: 6px;
+    font-weight: 500;
+}

@@ -2,6 +2,18 @@
 const $ = id => document.getElementById(id);
 
 const STORAGE_KEY = "paisa-expenses-v1";
+const TRACKING_START_KEY = "paisa-tracking-start-v1";
+
+function getTrackingStartDate() {
+    let startDate = localStorage.getItem(TRACKING_START_KEY);
+
+    if (!startDate) {
+        startDate = getToday();
+        localStorage.setItem(TRACKING_START_KEY, startDate);
+    }
+
+    return startDate;
+}
 
 let expenses = [];
 let currentFilter = "month";
@@ -119,6 +131,13 @@ function updateDashboard() {
     $("monthlyTotal").textContent = money(sum(monthly));
     $("todayTotal").textContent = money(sum(daily));
     $("allTimeTotal").textContent = money(sum(expenses));
+    const trackingDate = new Date(getTrackingStartDate() + "T00:00:00");
+
+$("trackingSince").textContent =
+    "Tracking since: " +
+    String(trackingDate.getDate()).padStart(2, "0") + "/" +
+    String(trackingDate.getMonth() + 1).padStart(2, "0") + "/" +
+    trackingDate.getFullYear();
 }
 
 // FILTER EXPENSES
