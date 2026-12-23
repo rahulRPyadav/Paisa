@@ -1,17 +1,30 @@
 
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ==================================
+   PAISA - PREMIUM PURPLE THEME
+================================== */
+
 :root {
-    --navy: #142820;
-    --navy-light: #1d382c;
-    --green: #15966b;
-    --green-dark: #087b56;
-    --cream: #f7f8f2;
-    --white: #ffffff;
-    --text: #203329;
-    --muted: #829087;
-    --border: #e8eee8;
-    --soft-green: #e8f5ed;
-    --shadow: 0 12px 35px rgba(20, 40, 32, 0.06);
+    --navy: #111426;
+    --navy-light: #1B2038;
+
+    --green: #8B7CFF;
+    --green-dark: #7161E8;
+
+    --cream: #F5F3FF;
+    --white: #FFFFFF;
+
+    --text: #20213A;
+    --muted: #8587A3;
+
+    --border: #E8E6F5;
+    --soft-green: #EFEDFF;
+
+    --shadow: 0 12px 35px rgba(17, 20, 38, 0.07);
 }
+
+/* RESET */
 
 * {
     margin: 0;
@@ -26,7 +39,10 @@ body {
     min-height: 100vh;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
     font: inherit;
 }
 
@@ -41,7 +57,9 @@ button {
     padding: 0 28px;
 }
 
-/* HEADER */
+/* ==================================
+   HEADER
+================================== */
 
 .header {
     background: var(--navy);
@@ -69,6 +87,7 @@ button {
     border-radius: 14px;
     font-size: 25px;
     font-weight: 800;
+    color: white;
 }
 
 .brand h1 {
@@ -78,17 +97,17 @@ button {
 }
 
 .brand h1 span {
-    color: #45d49b;
+    color: #B9AEFF;
 }
 
 .brand p {
-    color: #a8bbb0;
+    color: #B4B5CC;
     font-size: 11px;
     margin-top: 2px;
 }
 
 .export-btn {
-    background: #e8f5ed;
+    background: #EFEDFF;
     color: var(--navy);
     border: none;
     border-radius: 10px;
@@ -99,11 +118,13 @@ button {
 }
 
 .export-btn:hover {
-    background: #c9edda;
+    background: #DCD7FF;
     transform: translateY(-2px);
 }
 
-/* INTRO */
+/* ==================================
+   INTRO
+================================== */
 
 .welcome-section {
     padding: 38px 0 24px;
@@ -129,7 +150,9 @@ button {
     font-size: 14px;
 }
 
-/* DASHBOARD TILES */
+/* ==================================
+   DASHBOARD TILES
+================================== */
 
 .stats-grid {
     display: grid;
@@ -164,7 +187,7 @@ button {
 }
 
 .primary-card .stat-top {
-    color: #b6c8bd;
+    color: #C2C2D8;
 }
 
 .stat-icon {
@@ -181,8 +204,8 @@ button {
 }
 
 .primary-card .stat-icon {
-    background: #244737;
-    color: #62dda7;
+    background: #302B58;
+    color: #B9AEFF;
 }
 
 .stat-card h3 {
@@ -199,10 +222,12 @@ button {
 }
 
 .primary-card p {
-    color: #a8bbb0;
+    color: #B4B5CC;
 }
 
-/* MAIN CONTENT */
+/* ==================================
+   MAIN CONTENT
+================================== */
 
 .content-grid {
     display: grid;
@@ -211,7 +236,8 @@ button {
     align-items: start;
 }
 
-.form-card, .expenses-card {
+.form-card,
+.expenses-card {
     background: white;
     padding: 25px;
     border: 1px solid var(--border);
@@ -253,7 +279,9 @@ button {
     font-size: 12px;
 }
 
-/* FORM */
+/* ==================================
+   FORM
+================================== */
 
 .form-group {
     margin-bottom: 17px;
@@ -278,7 +306,7 @@ button {
 .category-filter select {
     width: 100%;
     min-width: 0;
-    background: #fafcf9;
+    background: #FAF9FF;
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 12px 13px;
@@ -294,7 +322,7 @@ button {
 .category-filter select:focus {
     border-color: var(--green);
     background: white;
-    box-shadow: 0 0 0 3px rgba(21, 150, 107, 0.08);
+    box-shadow: 0 0 0 3px rgba(139, 124, 255, 0.13);
 }
 
 .form-group textarea {
@@ -324,13 +352,15 @@ button {
     transform: translateY(-1px);
 }
 
-/* FILTERS */
+/* ==================================
+   FILTERS
+================================== */
 
 .filter-tabs {
     display: flex;
     gap: 7px;
     padding: 5px;
-    background: #f4f7f3;
+    background: #EFEDFF;
     border-radius: 10px;
     margin-bottom: 15px;
 }
@@ -344,6 +374,7 @@ button {
     color: var(--muted);
     font-size: 12px;
     font-weight: 700;
+    transition: 0.2s;
 }
 
 .filter-btn.active {
@@ -359,7 +390,9 @@ button {
     padding: 10px 12px;
 }
 
-/* EXPENSE LIST */
+/* ==================================
+   EXPENSE LIST
+================================== */
 
 .expense-list {
     display: flex;
@@ -379,8 +412,9 @@ button {
 }
 
 .expense-item:hover {
-    border-color: #c4e4d2;
+    border-color: #B9AEFF;
     transform: translateY(-1px);
+    box-shadow: 0 5px 18px rgba(139, 124, 255, 0.07);
 }
 
 .expense-left {
@@ -433,11 +467,20 @@ button {
     margin: 5px 0 0 auto;
     border: none;
     background: transparent;
-    color: #d46b6b;
+    color: #D46B83;
     font-size: 10px;
     font-weight: 700;
     padding: 3px;
+    transition: 0.2s;
 }
+
+.delete-btn:hover {
+    color: #B83255;
+}
+
+/* ==================================
+   EMPTY STATE
+================================== */
 
 .empty-state {
     display: none;
@@ -468,7 +511,9 @@ button {
     color: var(--muted);
 }
 
-/* FOOTER */
+/* ==================================
+   FOOTER
+================================== */
 
 .app-footer {
     text-align: center;
@@ -477,7 +522,9 @@ button {
     color: var(--muted);
 }
 
-/* TABLET */
+/* ==================================
+   TABLET
+================================== */
 
 @media (max-width: 850px) {
     .content-grid {
@@ -485,9 +532,12 @@ button {
     }
 }
 
-/* MOBILE */
+/* ==================================
+   MOBILE
+================================== */
 
 @media (max-width: 600px) {
+
     .app-container {
         padding: 0 13px;
     }
@@ -535,7 +585,8 @@ button {
         font-size: 12px;
     }
 
-    /* Smaller dashboard tiles on mobile */
+    /* MOBILE DASHBOARD */
+
     .stats-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
@@ -545,7 +596,7 @@ button {
     .stat-card {
         padding: 11px 9px;
         border-radius: 12px;
-        box-shadow: 0 4px 14px rgba(20, 40, 32, 0.04);
+        box-shadow: 0 4px 14px rgba(17, 20, 38, 0.05);
     }
 
     .stat-top {
@@ -568,6 +619,8 @@ button {
         font-size: 9px;
         line-height: 1.2;
     }
+
+    /* MOBILE CONTENT */
 
     .content-grid {
         grid-template-columns: 1fr;
@@ -604,9 +657,12 @@ button {
     }
 }
 
-/* VERY SMALL PHONES */
+/* ==================================
+   VERY SMALL PHONES
+================================== */
 
 @media (max-width: 360px) {
+
     .app-container {
         padding: 0 10px;
     }
