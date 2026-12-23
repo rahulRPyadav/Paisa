@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142820">
+    <title>Paisa - Expense Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">₹</div>
+            <div>
+                <h1>Paisa<span>.</span></h1>
+                <p>Your money, your control.</p>
+            </div>
+        </div>
+
+        <button id="exportBtn" class="export-btn" type="button">
+            ↓ Download PDF
+        </button>
+    </header>
+
+    <main>
+        <section class="welcome-section">
+            <p class="eyebrow">PERSONAL FINANCE</p>
+            <h2>Expense Dashboard</h2>
+            <p class="welcome-text">Keep track of where your money goes.</p>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card primary-card">
+                <div class="stat-top">
+                    <span>Monthly Spending</span>
+                    <span class="stat-icon">₹</span>
+                </div>
+                <h3 id="monthlyTotal">₹0</h3>
+                <p>This month</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Today's Expense</span>
+                    <span class="stat-icon">◷</span>
+                </div>
+                <h3 id="todayTotal">₹0</h3>
+                <p>Spent today</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>All-time Spending</span>
+                    <span class="stat-icon">↗</span>
+                </div>
+                <h3 id="allTimeTotal">₹0</h3>
+                <p>Since you started</p>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="form-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">NEW TRANSACTION</p>
+                        <h2>Add Expense</h2>
+                    </div>
+                    <div class="heading-icon">＋</div>
+                </div>
+
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="title">Expense Name</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="e.g. Grocery shopping"
+                            maxlength="80"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Expense Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="Food">🍔 Food</option>
+                                <option value="Travel">🚗 Travel</option>
+                                <option value="Shopping">🛍️ Shopping</option>
+                                <option value="Bills">📄 Bills</option>
+                                <option value="Health">💊 Health</option>
+                                <option value="Entertainment">🎬 Entertainment</option>
+                                <option value="Education">📚 Education</option>
+                                <option value="Other">📦 Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="note">Note <span>(Optional)</span></label>
+                        <textarea
+                            id="note"
+                            placeholder="Add a little description..."
+                            rows="3"
+                            maxlength="250"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="add-btn">
+                        + Add Expense
+                    </button>
+                </form>
+            </div>
+
+            <div class="expenses-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">TRANSACTION HISTORY</p>
+                        <h2>Your Expenses</h2>
+                    </div>
+                    <div class="transaction-count" id="transactionCount">0</div>
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="month" type="button">Monthly</button>
+                    <button class="filter-btn" data-filter="today" type="button">Daily</button>
+                    <button class="filter-btn" data-filter="all" type="button">All</button>
+                </div>
+
+                <div class="category-filter">
+                    <select id="filterCategory">
+                        <option value="all">All Categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Health">Health</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Education">Education</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div id="expenseList" class="expense-list"></div>
+
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">₹</div>
+                    <h3>No expenses yet</h3>
+                    <p>Your transactions will appear here.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        Made with care. Manage money wisely.
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
